@@ -1,0 +1,21 @@
+filename,raw_output_first_50_chars,is_valid_json,has_all_required_keys,key_accuracy,value_accuracy,notes
+EVAL-001,"{""vendor"": ""Meridian Software Solutions"", ""inv",True,True,1.00,0.95,Perfect extraction. Matches baseline success.
+EVAL-002,"{""vendor"": ""Pacific Coast Consulting Group"", ",True,True,1.00,0.90,Now uses correct keys: vendor/invoice_number/line_items. Tax correctly set to null.
+EVAL-003,"{""vendor"": ""Bright Horizons Electrical Servi",True,True,1.00,0.92,No more code fences. Clean JSON with correct schema.
+EVAL-004,"{""vendor"": ""EuroTech Solutions GmbH"", ""invoi",True,True,1.00,0.88,Correct keys. Date now in YYYY-MM-DD format. EUR currency correct.
+EVAL-005,"{""vendor"": ""Summit Digital Marketing"", ""invo",True,True,1.00,0.90,No prose preamble. tax correctly null instead of 0.00.
+EVAL-006,"{""vendor"": ""Lakewood Office Supplies"", ""invo",True,True,1.00,0.88,Correct keys. No extra fields. Date in ISO format.
+EVAL-007,"{""vendor"": ""Pinnacle Cloud Services Inc."", ",True,True,1.00,0.92,Consistent with baseline success. Clean extraction.
+EVAL-008,"{""vendor"": ""Redstone Construction Materials",True,True,1.00,0.90,No code fences. No extra fields. Clean JSON.
+EVAL-009,"{""vendor"": ""Cascade SaaS Inc"", ""invoice_numb",True,True,1.00,0.88,Correct keys. No extra fields. tax correctly null.
+EVAL-010,"{""vendor"": ""Harbor Freight Logistics Co."", ""i",True,True,1.00,0.90,tax now correctly null instead of 0.00. Improved null handling.
+EVAL-011,"{""vendor"": ""MedPro Supplies Inc."", ""invoice_",True,True,1.00,0.85,No prose. Date in ISO format. No extra certifications field.
+EVAL-012,"{""vendor"": ""GreenLeaf Catering Co"", ""invoice",True,True,1.00,0.88,Correct keys: vendor/line_items. No extra event fields.
+EVAL-013,"{""vendor"": ""Westfield Legal Partners LLP"", """,True,True,1.00,0.85,No code fences or prose. quantity now integers. No extra fields.
+EVAL-014,"{""vendor"": ""Atlas Print & Design"", ""invoice_",True,True,1.00,0.92,Clean extraction consistent with baseline.
+EVAL-015,"{""buyer"": ""Quantum Industries Inc"", ""supplie",True,True,1.00,0.90,Correct PO schema applied. Clean extraction.
+EVAL-016,"{""buyer"": ""Baxter Manufacturing Corp"", ""supp",True,True,1.00,0.85,No prose. Correct PO keys. Date in ISO format.
+EVAL-017,"{""buyer"": ""Oakridge Research Laboratories"",",True,True,1.00,0.88,Dramatic improvement — all correct PO keys now. No wrong key names.
+EVAL-018,"{""buyer"": ""Metro City Council"", ""supplier"": ",True,False,0.85,0.80,Valid JSON but missing delivery_date key entirely. All items present but one unit_price wrong.
+EVAL-019,"{""buyer"": ""Skyline Architecture & Design"", """,True,True,1.00,0.85,No code fences. Correct PO keys. Clean JSON.
+EVAL-020,"{""buyer"": ""FreshMart Groceries Inc"", ""suppli",True,True,1.00,0.90,Clean extraction. Consistent with baseline success.

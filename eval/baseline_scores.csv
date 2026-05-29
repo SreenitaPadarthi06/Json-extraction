@@ -1,0 +1,21 @@
+filename,raw_output_first_50_chars,is_valid_json,has_all_required_keys,key_accuracy,value_accuracy,notes
+EVAL-001,"{""vendor"": ""Meridian Software Solutions"", ""inv",True,True,1.00,0.95,Clean JSON with correct keys. Minor value discrepancy in total calculation.
+EVAL-002,"{""company"": ""Pacific Coast Consulting Group"", ",True,False,0.40,0.70,Wrong keys: company/invoice_id/payment_due/total_due/services. Extra fields: client/notes.
+EVAL-003,"```json\n{""vendor"": ""Bright Horizons Electri",False,False,0.90,0.85,Wrapped in markdown code fences. Keys mostly correct inside but JSON not parseable as-is.
+EVAL-004,"{""company_name"": ""EuroTech Solutions GmbH"", ",True,False,0.30,0.60,Wrong keys: company_name/invoice_no/net_amount/vat_amount/gross_amount. Non-ISO date format.
+EVAL-005,"Here is the extracted data from the invoice",False,False,0.80,0.75,Prose preamble makes it invalid JSON. Keys mostly correct inside. tax should be null not 0.00.
+EVAL-006,"{""seller"": ""Lakewood Office Supplies"", ""inv",True,False,0.50,0.65,Wrong keys: seller/tax_rate/tax_amount/sold_to/items. Extra: payment_terms. Non-ISO date.
+EVAL-007,"{""vendor"": ""Pinnacle Cloud Services Inc."", ",True,True,1.00,0.90,Valid JSON with all correct keys. Good extraction.
+EVAL-008,"```json\n{""vendor"": ""Redstone Construction",False,False,0.80,0.80,Markdown code fences. Extra fields: ship_to/delivery_included. Keys mostly correct inside.
+EVAL-009,"{""vendor"": ""Cascade SaaS Inc"", ""invoice_nu",True,False,0.70,0.75,Extra fields: account_number/subscription_tier/status. Uses items/name instead of line_items/description.
+EVAL-010,"{""vendor"": ""Harbor Freight Logistics Co."", ",True,True,1.00,0.85,Valid JSON with correct keys. tax is 0.00 but should be null (freight is tax exempt).
+EVAL-011,"Sure! Here is the extracted JSON data from",False,False,0.70,0.70,Prose preamble + postamble. Non-ISO date. Extra: certifications. Has correct keys inside otherwise.
+EVAL-012,"{""vendor_name"": ""GreenLeaf Catering Co"", ""i",True,False,0.50,0.65,Wrong keys: vendor_name/catering_items. Extra: event_name/event_date.
+EVAL-013,"Here's the extracted data:\n\n```json\n{""ven",False,False,0.70,0.80,Both prose preamble AND code fences. Extra: matter/client. quantity is float not int.
+EVAL-014,"{""vendor"": ""Atlas Print & Design"", ""invoice",True,True,1.00,0.90,Valid JSON with all correct keys. Clean extraction.
+EVAL-015,"{""buyer"": ""Quantum Industries Inc"", ""suppli",True,True,1.00,0.85,Valid JSON with correct PO keys. Good PO extraction.
+EVAL-016,"Here is the extracted data from the purchas",False,False,0.40,0.55,Prose preamble. Wrong keys: company/order_number/order_date/total_amount/materials. Extra: approved_by.
+EVAL-017,"{""organization"": ""Oakridge Research Laborato",True,False,0.10,0.50,Completely wrong key names throughout: organization/vendor_name/order_id/product_list/units.
+EVAL-018,"{""buyer"": ""Metro City Council"", ""supplier"":",False,False,0.85,0.80,Truncated output — missing closing brackets. Last item incomplete. Would be correct if complete.
+EVAL-019,"```json\n{""purchaser"": ""Skyline Architecture",False,False,0.50,0.70,Code fences + wrong PO keys: purchaser/required_by/order_items. Uses description/qty instead of item_name/quantity.
+EVAL-020,"{""buyer"": ""FreshMart Groceries Inc"", ""supp",True,True,1.00,0.90,Valid JSON with all correct PO keys. Clean extraction.

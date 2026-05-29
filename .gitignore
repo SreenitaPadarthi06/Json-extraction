@@ -1,0 +1,17 @@
+# Git ignore
+*.pyc
+__pycache__/
+.env
+*.egg-info/
+dist/
+build/
+.vscode/
+.idea/
+
+# Do not commit model weights or adapters
+*.bin
+*.safetensors
+*.pt
+*.gguf
+adapter_model/
+checkpoint-*/
